@@ -116,7 +116,8 @@ The `+` wildcard matches any single topic level, allowing data from all device I
 
 The `{deviceId}` used in all MQTT topics corresponds to the device's Wi-Fi MAC address, written **without separators** and in **uppercase letters**. The MAC address is printed on the back of the device.<br/>
 
-> **Note:** MQTT topics are case-sensitive. The device ID must always use uppercase letters, regardless of how the MAC address is printed on the label.<br/>
+>[!Note]
+> MQTT topics are case-sensitive. The device ID must always use uppercase letters, regardless of how the MAC address is printed on the label.<br/>
 
 | Data | Example |
 |---|---|
@@ -147,6 +148,7 @@ The `{deviceId}` used in all MQTT topics corresponds to the device's Wi-Fi MAC a
 | `targets[n].UID` | number[2] | Unique 64-bit target ID, split into two 32-bit values. |
 | `targets[n].velocity` | number[2] | Velocity in m/s: `[Vx, Vy]` |
 
+>[!Tip]
 > `targets` is `null` when `targetCount` is `0`.
 
 #### Example (one target detected):
