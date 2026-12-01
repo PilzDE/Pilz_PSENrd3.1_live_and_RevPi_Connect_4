@@ -953,7 +953,7 @@ sudo -E python3 PILZ_Sample_Counting_Mate.py
 ## 12. License Information
 
 >[!Note]
->This documentation is licensed under the CC-BY-ND-4.0.txt- see the license file for details. Here you can find a short description about the LICENSE &#128279;(https://creativecommons.org/licenses/by-nd/4.0/).
->Furthermore, the code snippets, example Python programs and the "Installation_and_Configuration_Script.sh" are subject to the license CC0-1.0.txt- see the LICENSE file for details. Here you can find a short description about the license &#128279;(https://creativecommons.org/publicdomain/zero/1.0/).
+>This documentation is licensed under the CC-BY-ND-4.0.txt- see the license file for details. Here you can find a short description about the license &#128279;(https://creativecommons.org/licenses/by-nd/4.0/).
+>Furthermore, the code snippets, example Python programs and the "Installation_and_Configuration_Script.sh" are subject to the license CC0-1.0.txt- see the license file for details. Here you can find a short description about the license &#128279;(https://creativecommons.org/publicdomain/zero/1.0/).
 
 Copyright (c) 2025 Pilz GmbH & Co. KG<br/>
