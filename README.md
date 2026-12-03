@@ -44,6 +44,9 @@ Information that is particularly important is identified as follows:<br/>
 1.1 [Documentation from Pilz GmbH & Co. KG](#11-documentation-from-pilz-gmbh--co-kg)<br/>
 1.2 [Documentation from Kunbus GmbH](#12-documentation-from-kunbus-gmbh)<br/>
 1.3 [MQTT API Reference](#13-mqtt-api-reference)<br/>
+1.3.1 [MQTT Topic: /PSENrd3/{deviceId}/positionData](#131-mqtt-topic-psenrd3deviceidpositiondata)<br/>
+1.3.2 [MQTT Topic: /PSENrd3/{deviceId}/details](#132-mqtt-topic-psenrd3deviceiddetails)<br/>
+1.3.3 [MQTT Topic: /PSENrd3/{deviceId}/commands - Reboot Command](#133-mqtt-topic-psenrd3deviceidcommands---reboot-command)<br/>
 2.  [Hardware and Software Used](#2-hardware-and-software-used)<br/>
 2.1 [Pilz Products](#21-pilz-products)<br/>
 2.2 [Kunbus products](#22-kunbus-products)<br/>
@@ -126,7 +129,7 @@ The `{deviceId}` used in all MQTT topics corresponds to the device's Wi-Fi MAC a
 
 ---
 
-### MQTT Topic: `/PSENrd3/{deviceId}/positionData`
+### 1.3.1 MQTT Topic: `/PSENrd3/{deviceId}/positionData`
 
 **Direction:** RECEIVE (published by the device, consumed by the client)\
 **Description:** Position data calculated by the device. Published continuously during operation (every 200 ms).
@@ -174,7 +177,7 @@ The `{deviceId}` used in all MQTT topics corresponds to the device's Wi-Fi MAC a
 
 ---
 
-### MQTT Topic: `/PSENrd3/{deviceId}/details`
+### 1.3.2 MQTT Topic: `/PSENrd3/{deviceId}/details`
 
 **Direction:** RECEIVE (retained message, published by the device)\
 **Description:** Returns a retained message with the current device details. Available immediately on subscription.
@@ -200,7 +203,7 @@ The `{deviceId}` used in all MQTT topics corresponds to the device's Wi-Fi MAC a
 ```
 ---
 
-### MQTT Topic: `/PSENrd3/{deviceId}/commands` - Reboot Command
+### 1.3.3 MQTT Topic: `/PSENrd3/{deviceId}/commands` - Reboot Command
 
 **Direction:** SEND (client publishes to device)\
 **Description:** Triggers a device reboot into the specified operating mode.
@@ -703,9 +706,9 @@ mosquitto_pub -p 8883 -h <IP address> --cafile </path/to/certs>/server.crt -t 't
 ```
 If the MQTT broker is configured correctly, the message "Hello Mosquitto" should be displayed in the subscriber terminal window after executing the publisher command.<br/>
 
-<!--[!Important]
->Before you start exchaning data, please read or note the operating manual. 7.2.1.1 Certificate MQTT Broker.
--->
+[!Important]
+>Before you start exchanging data, please read the operating manual, especially Section 7.2.1.1, "MQTT Broker certificates".
+
 
 + You can start by checking whether you can connect the RevPi Connect 4 system to the PSENrd 3.1. First restart the RevPi Connect 4:
 ```
@@ -787,7 +790,6 @@ sudo mkdir /media/usb
 ```
 sudo mount /dev/sda1 /media/usb
 ```
-<!--Hier wird später das Sample erläutert.Das "possible_python_program.py ist ein Beipsiel-->
 + Copy the Python script (.py) in this new folder:
 ```
 sudo cp /media/usb/Pilz_Sample_Counting_Mate.py /home/pi/my_python_program
@@ -796,13 +798,13 @@ sudo cp /media/usb/Pilz_Sample_Counting_Mate.py /home/pi/my_python_program
 ```
 sudo umount /dev/sda1
 ```
-The next step is to change the sensor IDs and path.<br/>
+The next step is to update the certificate path in the Python program. Follow the instructions marked with a # in the script.<br/>
 
 + Open the Python program:
 ```
 sudo nano /home/pi/my_python_program/Pilz_Sample_Counting_Mate.py
 ```
-+ Follow the instructions marked with a # in the Python script.
++ Read the instructions marked with a # in the Python script.
 
 + Save the file and exit.
 

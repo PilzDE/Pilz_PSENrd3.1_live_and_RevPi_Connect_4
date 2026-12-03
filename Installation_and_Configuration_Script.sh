@@ -254,9 +254,9 @@ sudo systemctl restart dnsmasq
 #Please use for the wpa_passphrase the variable.
 
 sudo tee /etc/hostapd/hostapd.conf > /dev/null <<EOF
-interface=wlan0
+interface="${WLAN_INTERFACE}"
 driver=nl80211
-ssid=AP-name
+ssid="${WIFI_SSID}"
 hw_mode=g
 channel=6
 wmm_enabled=1
